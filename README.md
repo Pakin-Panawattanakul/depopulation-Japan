@@ -7,8 +7,10 @@ official statistics to ask:
 
 1. **Which factors are linked to population decline?** (feature selection)
 2. **Have the leading factors changed?** About 30, 20 and 10 years ago vs. now
-3. **Do regions and periods differ?** (ANOVA)
-4. **How will each prefecture's population change** over the next 5 and 10 years?
+3. **Is the decline caused by births or by moving, and what makes a prefecture age faster?**
+4. **Do regions and periods differ?** (ANOVA)
+5. **How will each prefecture's population change** over the next 5 and 10 years?
+6. **Do the same factors work in other Asian countries?**
 
 ## Data
 
@@ -19,40 +21,57 @@ through the [e-Stat API](https://www.e-stat.go.jp/api/).
   education, culture, housing, health, welfare, safety
 - Tables used: `0000010101`–`0000010212` ([list of SSDS tables](https://www.e-stat.go.jp/stat-search/database?toukei=00200502))
 
+**World Bank** ([API](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392)), for section 5: 19 Asian countries,
+1990–2024, with population, aging, fertility, unemployment, density, doctors, hospital beds and GDP per person. No key needed.
+
 ## The notebook: `population_decline.ipynb`
 
 Everything is in one notebook, written in short blocks, each starting with a comment.
 
 | Section | What it does |
 |---|---|
-| 1. Get and prepare the data | download from e-Stat, combine into one table, turn counts into rates, add regions, build a 5-year table |
-| 2. Feature selection | correlation, random forest and Lasso each pick their top 5; the best method is chosen by test error on 2010–2020 |
+| 1. Get and prepare the data | download from e-Stat, combine into one table, turn counts into rates, add regions, split the change into births − deaths and moving in − out, build a 5-year table |
+| 2. Feature selection | correlation, random forest and Lasso each pick their top 5 of 17 factors; the best method is chosen by test error on 2010–2020. Aging rate is not a factor: it is a result, studied as an outcome in 2d |
 | 2b. Changing factors | the same correlation, separately for ~30, 20 and 10 years ago and now, with a heatmap |
 | 2c. Is the link real? | regression with other factors held fixed, and within each prefecture over time |
+| 2d. Births vs. moving, and aging | feature selection repeated for natural change, migration and the rise in aging rate |
 | 3. ANOVA | one-way ANOVA by region (the 7 steps from class) and repeated-measures ANOVA over periods |
-| 4. Prediction | naive, linear regression and random forest, 5 and 10 years ahead; forecasts to 2025 and 2030 |
+| 4. Prediction | random-forest settings tuned on a validation period; naive, linear regression and random forest, 5 and 10 years ahead; forecasts to 2025 and 2030 |
+| 5. Other countries | World Bank data for 19 Asian countries; the same correlations compared with Japan's; Japan vs. South Korea and Malaysia |
 
 ## Main results (run of November 2026)
 
-- **Feature selection:** random forest's top 5 predicted best: aging rate, fiscal strength, marriage rate,
-  doctors, hospitals. All three methods agree on aging rate and marriage rate. Using all 18 statistics predicted
-  worse than any top 5.
-- **Changing factors:** aging is the strongest factor in every period and keeps getting stronger
-  (correlation −0.72 → −0.92). Income mattered most ~30 years ago; marriage rate and the local tax base
-  (fiscal strength) matter most now. City density became more important (+0.24 → +0.69).
+- **Feature selection** (without aging rate): Lasso's top 5 predicted best: doctors, marriage rate, snow days,
+  job openings and university capacity. All three methods agree on doctors and marriage rate. Using all 17
+  statistics is about as good as the top 5 (error 0.95 for both).
+- **Changing factors:** income and the local tax base (fiscal strength) mattered most ~30 years ago. Since about
+  20 years ago, marriage rate has been the strongest factor (+0.76 → +0.89).
 - **Is the link real?**
   - Traffic accidents show no link.
   - Income goes with lower fertility only between places (cities vs. countryside).
   - When a prefecture's own unemployment rises, its fertility falls.
+  - Marriage rate is linked to fertility and natural change in both checks.
+- **Births vs. moving:**
+  - Most of the decline is natural. In 2015–2020 the average prefecture lost about 2.2% through deaths
+    exceeding births, and about 0.8% through moving.
+  - Natural change goes with marriage rate and fertility; migration goes with fiscal strength and income.
+  - Aging faster goes with low fertility and lower household income.
 - **ANOVA:**
   - Population change 2015–2020 differs by region: F(6, 39) = 4.47, p = 0.002, η² = 0.41.
   - Tukey: Kanto differs from Hokkaido-Tohoku and from Shikoku.
   - Repeated measures: the change differs strongly between periods (F = 165).
 - **Prediction:**
   - 5 years: simply repeating the recent trend was best (error 0.55 percentage points).
-  - 10 years: linear regression was best (0.79 vs. 1.93 for the trend).
-  - Forecast for the 46 prefectures: 124.3 million (2020) → 120.4 million (2030).
+  - 10 years: linear regression was best (0.95 vs. 1.93 for the trend).
+  - The tuned random forest (max depth 10) still did not beat the simpler models.
+  - Forecast for the 46 prefectures: 124.3 million (2020) → 120.0 million (2030).
   - Check against the real 2024 population: correlation 0.97, but actual decline is faster than forecast.
+- **Other countries:**
+  - Doctors and hospital beds point the same way in Japan and across Asia.
+  - Income points the opposite way. Richer prefectures grow because people move there; richer countries grow
+    more slowly because they have fewer children.
+  - Fertility is the strongest factor between countries, but almost zero between prefectures. The factors behind
+    regional decline are not the same as those behind national decline.
 
 **Notes:**
 - Fukushima after 2011 is left out of the "why" analyses and the models, because its decline was caused by the
