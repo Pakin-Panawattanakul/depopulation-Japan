@@ -125,40 +125,42 @@ signal, but it is a result of the decline rather than its cause.
 2. **Linear regression.**
 3. **Random forest**, with its settings tuned on a validation period (2005 → 2010).
 
-The inputs are the top 5 statistics from part 3 plus the change of the previous 5 years. The models are tested on
+The inputs are the top 5 statistics from part 3, **aging rate**, and the change of the previous 5 years. Aging rate
+is not a root cause, but it is a strong early warning: an old population today means more deaths in the coming years. The models are tested on
 years they have not seen: 2015 → 2020 for 5 years ahead, and 2010 → 2020 for 10 years ahead.
 
 **Results**
 
 | Model | Error, 5 years ahead | Error, 10 years ahead |
 |---|---|---|
-| Naive (trend repeats) | 0.55 | 1.93 |
-| Linear regression | **0.52** | **1.34** |
-| Random forest | 0.64 | 3.18 |
+| Naive (trend repeats) | **0.55** | 1.93 |
+| Linear regression | 0.72 | **0.98** |
+| Random forest | 0.80 | 1.34 |
 
 *Error = mean absolute error, in percentage points of population change.*
 
-- Linear regression is best for both. Over 5 years it only just beats the recent trend; over 10 years the factors
-  help a lot.
-- The random forest fails 10 years ahead (R² 0.05). With only 46 prefectures, simpler models work better.
-- **Forecast for the 46 prefectures:** 124.3 million (2020) → 122.8 million (2025) → 121.0 million (2030).
-  - Akita (−12.6% by 2030), Iwate and Aomori shrink fastest.
-  - Only Tokyo (+6.4%), Okinawa, Kanagawa and Aichi still grow slightly.
-- **Check against the real 2024 population:** correlation 0.96, so the order of prefectures is right. The average
-  error is 0.85 percentage points.
+- Over 5 years, the recent trend is hard to beat. Over 10 years, the factors help a lot.
+- **Aging rate helps the long-term forecast:** without it, the 10-year error was 1.34 (linear regression) and 3.18
+  (random forest).
+- The random forest was never the best. With only 46 prefectures, simpler models work better.
+- **Forecast for the 46 prefectures:** 124.3 million (2020) → 123.5 million (2025) → 119.9 million (2030).
+  - Akita (−14.4% by 2030), Iwate and Aomori shrink fastest.
+  - Only Tokyo (+5.7%) and Okinawa (+1.3%) still grow.
+- **Check against the real 2024 population:** correlation 0.97, so the order of prefectures is right. The average
+  error is 1.2 percentage points.
 
 ---
 
 ## 6. Summary
 
 1. **Aging is the strongest signal but not the root cause.** Fewer marriages lead to fewer births, which leads to
-   an older population and more deaths than births.
+   an older population and more deaths than births. It is still useful as an early warning in the forecast.
 2. **Most of the decline is natural** (births − deaths), not people moving away. Moving decides who grows: the
    Tokyo area, where the jobs and tax base are.
 3. **The leading factor changed** from money (~30 years ago) to marriage (the last 20 years).
 4. **Regions differ clearly:** Kanto grows while the north and Shikoku shrink fastest. Population change has
    fallen almost every period since 1975, and turned negative around 2000.
-5. **Forecast:** about 121 million people in the 46 prefectures by 2030, with almost every prefecture shrinking.
+5. **Forecast:** about 120 million people in the 46 prefectures by 2030, with almost every prefecture shrinking.
 
 Limits: these are associations between prefecture averages, not proof of cause. Fukushima after 2011 is left out.
 
