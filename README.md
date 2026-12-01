@@ -30,17 +30,19 @@ Everything is in one notebook, written in short blocks, each starting with a com
 
 | Section | What it does |
 |---|---|
-| 1. Get and prepare the data | download from e-Stat, combine into one table, turn counts into rates, add regions, split the change into births − deaths and moving in − out, build a 5-year table |
-| 2. Feature selection | correlation, random forest and Lasso each pick their top 5 of 17 factors; the best method is chosen by test error on 2010–2020. Aging rate is not a factor: it is a result, studied as an outcome in 2d |
+| 1. Get and prepare the data | download from e-Stat, combine into one table, turn counts into rates, add regions, split the change into births − deaths and moving in − out, build a 5-year table, and a diagram of the steps for the slides |
+| 2. Feature selection | first try with aging rate (it comes out #1 in all three methods); then correlation, random forest and Lasso each pick their top 5 of the other 17 factors, and the best method is chosen by test error on 2010–2020. Aging rate is treated as a result, studied as an outcome in 2c |
 | 2b. Changing factors | the same correlation, separately for ~30, 20 and 10 years ago and now, with a heatmap |
-| 2c. Is the link real? | regression with other factors held fixed, and within each prefecture over time |
-| 2d. Births vs. moving, and aging | feature selection repeated for natural change, migration and the rise in aging rate |
+| 2c. Births vs. moving, and aging | feature selection repeated for natural change, migration and the rise in aging rate |
+| 2d. (Backup) Is the link real? | regression with other factors held fixed, and within each prefecture over time |
 | 3. ANOVA | one-way ANOVA by region (the 7 steps from class) and repeated-measures ANOVA over periods |
 | 4. Other countries | World Bank data for 19 Asian countries; the same correlations compared with Japan's; Japan vs. South Korea and Malaysia |
 | 5. Prediction | random-forest settings tuned on a validation period; naive, linear regression and random forest, 5 and 10 years ahead; forecasts to 2025 and 2030 |
 
 ## Main results (run of November 2026)
 
+- **First try with aging rate:** it ranks #1 in all three methods (random-forest importance 0.37, next is fiscal
+  strength at 0.26). It is left out after that, because an old population is a result, not a root cause.
 - **Feature selection** (without aging rate): Lasso's top 5 predicted best: doctors, marriage rate, snow days,
   job openings and university capacity. All three methods agree on doctors and marriage rate. Using all 17
   statistics is about as good as the top 5 (error 0.95 for both).
