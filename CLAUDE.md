@@ -13,7 +13,8 @@ The whole project is **one notebook, `population_decline.ipynb`**, written to ru
 - Run in Colab: the e-Stat key is a Colab secret `ESTAT_APP_ID`, read with `google.colab.userdata`. Never hard-code or commit the key (a local `.env` holds it and is git-ignored).
 - Locally (Jupyter): `source .venv/bin/activate && jupyter lab`, kernel "Python (depopulation-Japan)". The first cell tries `google.colab.userdata` and falls back to reading `ESTAT_APP_ID=` from `.env`, so the same notebook runs in both places. Run it from the repo folder (it reads `.env` and writes its CSVs there).
 - Sections: 1 data, 2 feature selection (first try with aging rate, then without; + 2b changing factors, 2c natural vs. migration vs. aging as outcomes, 2d backup "is the link real?" regression checks), 3 ANOVA, 4 other countries (World Bank API, 19 Asian countries, no key), 5 prediction (random forest tuned on a 2005→2010 validation period). Prediction stays the last section.
-- Aging rate is deliberately **not** in the `features` list: it is treated as a result of the decline and studied as an outcome (`aging_change_5y`).
+- Every chart calls `save("<section>_<name>")` (defined in the setup cell) just before `plt.show()`, writing `figures/<name>.jpg`. `figures/` is tracked in git; other `*.jpg` files are ignored. Add a `save()` call to any new chart.
+- Aging rate is deliberately **not** in the `features` list: it is treated as a result of the decline and studied as an outcome (`aging_change_5y`). It is added back only as a prediction input in section 5 (an early warning of future deaths; it improves the 10-year forecast).
 
 ## Working style for this repo (important)
 

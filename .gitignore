@@ -6,3 +6,4 @@ Co-Creation AI
 .~lock.*#
 *.csv
 *.jpg
+!figures/*.jpg

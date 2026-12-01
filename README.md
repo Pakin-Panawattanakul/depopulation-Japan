@@ -186,5 +186,6 @@ Get a free e-Stat key at https://www.e-stat.go.jp/api/. Never put the key in the
 | File | |
 |---|---|
 | `population_decline.ipynb` | the whole analysis |
+| `figures/` | every chart as a `.jpg`, saved each time the notebook runs (named by section, e.g. `3_tukey.jpg`), for the slides |
 | `requirements.txt` | Python libraries (Colab already has them) |
-| `.gitignore` | keeps your key (`.env`), the virtual environment, CSV and image files out of git |
+| `.gitignore` | keeps your key (`.env`), the virtual environment, CSV files and other images out of git (but not `figures/`) |
