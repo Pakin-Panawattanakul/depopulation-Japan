@@ -12,7 +12,7 @@ The whole project is **one notebook, `population_decline.ipynb`**, written to ru
 
 - Run in Colab: the e-Stat key is a Colab secret `ESTAT_APP_ID`, read with `google.colab.userdata`. Never hard-code or commit the key (a local `.env` holds it and is git-ignored).
 - Locally (Jupyter): `source .venv/bin/activate && jupyter lab`, kernel "Python (depopulation-Japan)". The first cell tries `google.colab.userdata` and falls back to reading `ESTAT_APP_ID=` from `.env`, so the same notebook runs in both places. Run it from the repo folder (it reads `.env` and writes its CSVs there).
-- Sections: 1 data, 2 feature selection (+ 2b changing factors, 2c "is the link real?" regression checks, 2d natural vs. migration vs. aging as outcomes), 3 ANOVA, 4 prediction (random forest tuned on a 2005→2010 validation period), 5 other countries (World Bank API, 19 Asian countries, no key).
+- Sections: 1 data, 2 feature selection (+ 2b changing factors, 2c "is the link real?" regression checks, 2d natural vs. migration vs. aging as outcomes), 3 ANOVA, 4 other countries (World Bank API, 19 Asian countries, no key), 5 prediction (random forest tuned on a 2005→2010 validation period). Prediction stays the last section.
 - Aging rate is deliberately **not** in the `features` list: it is treated as a result of the decline and studied as an outcome (`aging_change_5y`).
 
 ## Working style for this repo (important)
